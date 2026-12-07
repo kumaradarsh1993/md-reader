@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.0.0 - 2026-12-07 - stable
+
+The first stable release since 0.9.0, promoted from `v0.13.0-nightly.7` with
+the version numbers moved to 1.0.0. The user-facing notes are in
+[`docs/RELEASE_NOTES_v1.0.0.md`](docs/RELEASE_NOTES_v1.0.0.md). In short,
+everything in the 0.10 to 0.13 nightlies below is now stable:
+
+- **Changes**: what other tools edited in files you have read, and when.
+- **Highlights and comments**, saved beside the document in a form an AI
+  assistant can read.
+- **Export to Word**, and a Page preview in the house format that matches it.
+- **Browser-style tabs**: reorder, tear out, wrap long names.
+- **Save edits automatically**, a start page, right-click path reveal.
+- **Handover** to the phone app (beta) and the Live Edit Theatre (off by
+  default, under Settings > Advanced).
+
+## 0.13.0-nightly.7 - 2026-11-19
+
+### Added
+
+- **Right-click an absolute path in a document to reveal it.** Fox MD finds
+  the path under the cursor (a selection, inline code, a file link, a quoted
+  run, or the word itself) and offers **Reveal in Finder** on macOS, **Show in
+  Explorer** on Windows, and **Copy path**. Home-relative, drive-letter, UNC
+  and `file://` paths all work, and trailing punctuation is ignored. If the
+  file has moved, it opens the nearest folder that still exists. The file
+  browser uses the same wording.
+
+## 0.13.0-nightly.6 - 2026-10-30
+
+### Changed
+
+- **Tabs rebuilt to Chrome's proportions.** A 42px strip with 34px tabs up to
+  240px wide. The active tab takes the toolbar's colour and joins it; inactive
+  tabs are flat with thin separators and a soft hover.
+
+## 0.13.0-nightly.5 - 2026-10-30
+
+### Changed
+
+- **The tab strip is the window's top row**, beside the macOS traffic lights,
+  with the toolbar below it at full width. A fox-orange bar marks the active
+  tab.
+- **Section headings** in the house format are bold with one rule under the
+  full line, the number and text on one baseline. The page-header title is
+  light grey at body size, with no rule.
+
 ## 0.13.0-nightly.4 - 2026-10-30
 
 ### Fixed

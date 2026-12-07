@@ -2,10 +2,10 @@ window.PRODUCT_SITE = {
   name: "Fox MD",
   mark: "FM",
   product: "markdown",
-  kicker: "Lightweight Markdown reading for AI-heavy work",
+  kicker: "Markdown reading for AI-heavy work · v1.0",
   headline: "A Markdown reader that lets the document use your whole screen.",
-  subhead: "Fox MD started from a simple annoyance: too many Markdown viewers lock the page into a skinny column. This one opens plain .md files, lets you widen or narrow the reading surface, zoom cleanly, use tabs and a file pane, resume every file where you left it, and optionally highlight what an AI agent changed.",
-  insight: "The core job is reading, not ceremony. Open the file, make the text comfortable, keep multiple docs in tabs, and only turn on experimental AI-change theatre when it helps.",
+  subhead: "Fox MD opens the .md files your AI tools write and keeps them current as they change. Widen or narrow the page, zoom cleanly, work in tabs with a file pane, see what changed since you last looked, leave highlights and comments, and export a proper Word document.",
+  insight: "The core job is reading, not ceremony. Open the file, make the text comfortable, keep multiple docs in tabs, and let Fox MD tell you what moved while you were away.",
   repoUrl: "https://github.com/kumaradarsh1993/md-reader",
   scene: "markdown",
   theme: {
@@ -21,18 +21,18 @@ window.PRODUCT_SITE = {
   downloads: [
     {
       label: "Download for Windows",
-      note: "Stable v0.9.0 installer",
-      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_x64-setup.exe"
+      note: "Stable v1.0.0 installer",
+      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_x64-setup.exe"
     },
     {
       label: "Download for macOS",
-      note: "Universal DMG",
-      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_universal.dmg"
+      note: "Universal DMG, Apple silicon and Intel",
+      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_universal.dmg"
     },
     {
       label: "Download for Linux",
       note: "AppImage",
-      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_amd64.AppImage"
+      href: "https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_amd64.AppImage"
     },
     {
       label: "All releases &amp; nightlies",
@@ -46,13 +46,13 @@ window.PRODUCT_SITE = {
   ],
   proof: [
     "Open plain Markdown files directly",
-    "Refreshes from disk on its own when you come back to the window",
-    "Tabs, file pane, and an outline that tracks where you are reading",
-    "Remembers where you stopped, and previews the page count as a Word document"
+    "Shows what changed while you were away, passage by passage",
+    "Highlights and comment threads your AI assistant can read",
+    "Exports a real Word document that matches the Page preview"
   ],
   hero: {
     title: "Reading surface",
-    status: "Stable reader ready",
+    status: "Stable v1.0",
     files: ["project-brief.md", "release-notes.md", "agent-plan.md", "meeting-notes.md"],
     tabs: ["brief.md", "notes.md", "diff.md"],
     headings: ["What changed", "Why this exists", "Next steps"],
@@ -60,7 +60,7 @@ window.PRODUCT_SITE = {
     paragraphs: [
       "Most AI output arrives as Markdown. The reading app should get out of the way and use the space you give it.",
       "Open a file, resize the column, zoom the text, and keep the file browser beside you when you are comparing notes.",
-      "When an agent edits the file, beta highlights can show what moved without forcing everyone into a diff tool."
+      "When an agent edits the file, a small badge marks each changed passage. Click it to see before and after, without opening a diff tool."
     ]
   },
   storyTitle: "Built around the reading problem",
@@ -85,14 +85,14 @@ window.PRODUCT_SITE = {
       visual: "tabs"
     },
     {
-      title: "See agent edits when that helps",
-      body: "Live Edit Theatre highlights the block being written, fades it as the edit settles, and offers a per-section diff sidebar. It is a power feature you turn on, not the default reason to use the app.",
-      tag: "Theatre",
+      title: "Know what changed while you were away",
+      body: "When an agent, another editor or a sync changes a file you have read, Fox MD records it. A count on the toolbar, a dot on the tab, and a badge beside each changed passage. Click for before and after. Nothing is marked read until you look.",
+      tag: "Changes",
       visual: "diff"
     }
   ],
-  downloadTitle: "Download the stable reader",
-  downloadIntro: "Fox MD v0.9.0 is the current stable reader. It lays any document out as a real Word page — true margins, true page breaks, a real page count — before you export it, keeps itself up to date from inside Settings, marks where you left off without crossing the text, and sorts your files by name or by what changed last.",
+  downloadTitle: "Download Fox MD 1.0",
+  downloadIntro: "Fox MD v1.0.0 is the current stable release. It shows what changed in your files since you last read them, lets you highlight and comment in a form your AI assistant can read, and exports a real Word document that matches the Page preview — A4, numbered sections, true page breaks. It keeps itself up to date from inside Settings.",
   panels: [
     {
       title: "Reader first",
@@ -100,7 +100,7 @@ window.PRODUCT_SITE = {
     },
     {
       title: "AI-aware, not AI-dependent",
-      body: "The app works as a normal Markdown reader. Agent-change highlights and summaries are optional helpers for people working with AI-written files."
+      body: "The app works as a normal Markdown reader with no account and no AI required. Change tracking and comments simply make it easier to work alongside AI-written files."
     },
     {
       title: "Plain files stay plain",
@@ -113,7 +113,7 @@ window.PRODUCT_SITE = {
     { title: "Install Fox MD", body: "Use the stable build for your operating system." },
     { title: "Open one or many .md files", body: "Use tabs and the file pane when you are moving through a folder of AI-generated notes." },
     { title: "Set the width", body: "Choose narrow, comfortable, or full-window reading. This is the point of the app." },
-    { title: "Try beta highlights if needed", body: "Use beta builds when you specifically want to test agent-edit tracking and diff summaries." }
+    { title: "Leave notes, export to Word", body: "Select text to highlight or comment, then press Ctrl+Shift+E (Cmd on a Mac) for a Word document in the house format." }
   ],
   footer: "Open-source Markdown reading and editing for AI-heavy writing workflows."
 };

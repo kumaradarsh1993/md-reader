@@ -7,7 +7,7 @@ Re-renders as Claude, ChatGPT, or Cursor writes. Edit visually, without ever see
 
 ### [⬇ All releases — stable and nightly →](https://github.com/kumaradarsh1993/md-reader/releases)
 
-**Current stable: v0.9.0**
+**Current stable: v1.0.0** · [What's new](docs/RELEASE_NOTES_v1.0.0.md)
 
 [Website](https://kumaradarsh1993.github.io/md-reader/) · [Changelog](CHANGELOG.md) · [Report a bug](https://github.com/kumaradarsh1993/md-reader/issues/new?template=bug.md) · [Request a feature](https://github.com/kumaradarsh1993/md-reader/issues/new?template=feature.md)
 
@@ -29,18 +29,20 @@ Fox MD does two things really well:
 1. **Reading.** Open a `.md` file by double-clicking it. The app re-renders live while your AI is still writing. No vaults, no folders to set up, no "trust this workspace" prompts.
 2. **Editing.** A WYSIWYG mode (called *Smart edit*) where markdown syntax is never visible. You type into the rendered view like it's a Notion or Word document. Bold, italics, headings, lists, tables, links — all there, none of the symbols. Saves clean markdown back to disk.
 
-Local-only. No telemetry. No accounts. MIT licensed. ~10 MB installer (Tauri 2 — not a 200 MB Electron app).
+It also keeps track of what changed in your files while you were away, lets you highlight and comment, and exports a proper Word document.
+
+Local-first. No telemetry. No account needed. MIT licensed. ~10 MB installer (Tauri 2 — not a 200 MB Electron app).
 
 ## Download
 
 The **[releases page](https://github.com/kumaradarsh1993/md-reader/releases)** has everything, including
 pre-release *nightly* builds. Direct links to the current stable build:
 
-| Platform | Stable — v0.9.0 | Other formats |
+| Platform | Stable — v1.0.0 | Other formats |
 |---|---|---|
-| **Windows** | [Fox.MD_0.9.0_x64-setup.exe](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_x64-setup.exe) | [.msi](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_x64_en-US.msi) |
-| **macOS** | [Fox.MD_0.9.0_universal.dmg](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_universal.dmg) | Intel + Apple silicon in one |
-| **Linux** | [Fox.MD_0.9.0_amd64.AppImage](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_amd64.AppImage) | [.deb](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD_0.9.0_amd64.deb) · [.rpm](https://github.com/kumaradarsh1993/md-reader/releases/download/v0.9.0/Fox.MD-0.9.0-1.x86_64.rpm) |
+| **Windows** | [Fox.MD_1.0.0_x64-setup.exe](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_x64-setup.exe) | [.msi](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_x64_en-US.msi) |
+| **macOS** | [Fox.MD_1.0.0_universal.dmg](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_universal.dmg) | Intel + Apple silicon in one |
+| **Linux** | [Fox.MD_1.0.0_amd64.AppImage](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_amd64.AppImage) | [.deb](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD_1.0.0_amd64.deb) · [.rpm](https://github.com/kumaradarsh1993/md-reader/releases/download/v1.0.0/Fox.MD-1.0.0-1.x86_64.rpm) |
 
 Installers upgrade an existing Fox MD in place — settings, tabs and reading positions carry over.
 Builds are code-signed ad-hoc but **not notarized** (notarization requires Apple's $99/yr Developer
@@ -64,12 +66,14 @@ next — useful, occasionally rough.
 | **Read** | Open any `.md` by double-clicking. Tabs, a file browser, an outline that follows where you are reading, find-in-page, three themes (light / sepia / dark), adjustable column width and zoom. |
 | **Edit** | *Smart edit* is WYSIWYG — no `##` or `**` on screen — and saves clean markdown back to disk. A raw source editor is one toggle away. |
 | **Never stale** | A refresh button (`Ctrl+R` / `F5`) re-reads the folder and every open tab, and the same sweep runs automatically whenever the window regains focus. Files edited by an agent while you were elsewhere are simply current when you look back. |
+| **Changes** | When another tool edits a file you have read, Fox MD records it: a count on the toolbar, a dot on the tab and the file, and a small badge beside each changed passage. Click it for before and after, side by side. Nothing is marked read until you look. |
 | **Resume** | Every tab keeps its own scroll position, and reopening a file returns you to it, with a "Last here" bookmark in the margin you can jump to or dismiss. |
 | **Notes** | Select any text to highlight it, or leave a comment. Comments are threads — reply, edit, resolve — and live in a quiet margin that opens on a tap. Saved automatically, next to the document, in a format your AI assistant can read back. |
 | **Export to Word** | `Ctrl+Shift+E` writes a real `.docx` in the house format. Rules, not a language model: the same file every time, and not one word rewritten. |
-| **Page preview** | See the document as a Word-style page — US Letter, 1in margins, Calibri Light 11pt, line numbers — with a real page count and real page breaks. No conversion, no export. |
-| **Live Edit Theatre** *(opt-in)* | When an AI is writing into the open file, highlight the block being edited and show a per-section diff. Off by default. |
-| **Yours** | Local-only. No telemetry, no accounts, plain files. ~10 MB installer — Tauri 2, not Electron. MIT. |
+| **Page preview** | See the document as the Word file it will become — A4, numbered sections, the title in the page header, page and line numbers — with a real page count and real page breaks. Set text size and margins on the preview bar. |
+| **Tabs** | Drag to reorder, drag out into a new window, and drag the strip's edge down to wrap long names onto two or three lines. Right-click a file path in a document to show it in Finder or Explorer. |
+| **Live Edit Theatre** *(opt-in, beta)* | When an AI is writing into the open file, highlight the block being edited and show a per-section diff. Off by default, under Settings → Advanced. |
+| **Yours** | Local-first. No telemetry, no account needed, plain files. The only sign-in is the optional Handover to the phone app (beta). ~10 MB installer — Tauri 2, not Electron. MIT. |
 
 ## Quick start (60 seconds)
 
@@ -108,7 +112,7 @@ If you ever need the raw source, hit the **Raw** sub-toggle next to the Edit but
 
 ### 3. Multiple files, multiple windows
 
-Drop a folder of `.md` files onto the window — each becomes a tab. Drag a tab outside the window to tear it off into its own native window. Tab order persists across restarts.
+Drop a folder of `.md` files onto the window — each becomes a tab. Drag a tab left or right to reorder it, or drag it up or down out of the strip to tear it off into its own native window. Tab order persists across restarts.
 
 <!-- TODO: screenshot — tab bar with 3-4 tabs visible -->
 
@@ -150,6 +154,7 @@ position.
 | `Ctrl + T` / `Ctrl + O` | Open file in new tab |
 | `Ctrl + W` | Close active tab |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` | Cycle tabs |
+| `Ctrl + Shift + PgUp` / `PgDn` | Move the current tab left / right |
 | `Ctrl + E` | Toggle View ↔ Smart edit |
 | `Ctrl + S` | Save (edit mode) |
 | `Ctrl + F` | Find in document |
@@ -173,7 +178,9 @@ position.
 
 - **Theme** — Auto (follows your system), Light, Sepia, or Dark. The toolbar has a one-click ☀ / ◐ / ☾ switch too.
 - **Default edit mode** — Smart (WYSIWYG) or Raw (markdown source). You can always flip per-tab via the toolbar.
-- **Content width** — slider from 40 to 160 characters, or "Full window" for wide docs.
+- **Content width** — the widest setting follows your monitor, or pick "Full window" for wide docs.
+- **Editing** — *Save edits automatically* writes the file 30 seconds after you stop typing. On by default.
+- **Word export** — text size, margins (narrow, house, wide) and footer text. The Page preview uses the same settings.
 - **Smart-diff** (optional) — paste an Anthropic or Groq API key and Fox MD can summarise what changed in a file since you opened it. Keys are kept in your OS credential store. Off by default; nothing is sent unless you enable it.
 - **Reading position** — resume where you left off across sessions, and whether to mark the spot with a ribbon. Per-tab positions always persist while the app is open.
 - **Advanced features** — 🎬 **Live Edit Theatre**: when an AI is writing to the file you have open, Fox MD recedes into a focused view, glows green on the block being written and fades it to yellow as it settles, and can show a per-section diff sidebar (`Ctrl + Shift + D`) with an optional LLM summary. Off by default.

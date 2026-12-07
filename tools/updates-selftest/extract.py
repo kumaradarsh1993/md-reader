@@ -38,6 +38,10 @@ OUT = HERE / "src" / "lib.rs"
 SLICES = [
     ("const ALLOWED_HOSTS:", "/// The event the download emits progress on."),
     ("#[derive(Debug, Deserialize)]\nstruct GhAsset {", "#[derive(Debug, Deserialize)]\nstruct GhRelease {"),
+    # Needed by `newest`, which picks the highest version rather than trusting
+    # the order GitHub lists releases in (FoxCull fix, 2026-10-05).
+    ("#[derive(Debug, Deserialize)]\nstruct GhRelease {", "#[derive(Debug, Clone, Serialize)]\npub struct ReleaseAsset {"),
+    ("fn newest(releases: &[GhRelease]", "/// Both channels at once"),
     ("pub fn version_is_newer(", "// \u2500\u2500\u2500 Asset selection"),
     ("fn wanted_suffixes()", "fn to_info("),
     ("fn host_allowed(url: &str) -> bool {", "/// Where downloaded installers are staged."),

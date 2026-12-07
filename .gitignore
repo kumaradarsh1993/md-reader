@@ -11,3 +11,5 @@ vite.config.ts.timestamp-*
 # Rust target dir (also ignored under src-tauri/.gitignore)
 src-tauri/target/
 src-tauri/gen/schemas/
+# Build output of the updater self-test and other scratch crates under tools/
+tools/*/target/

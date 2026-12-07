@@ -24,6 +24,35 @@ struct GhAsset {
     size: u64,
 }
 
+#[derive(Debug, Deserialize)]
+struct GhRelease {
+    tag_name: String,
+    html_url: String,
+    #[serde(default)]
+    published_at: Option<String>,
+    #[serde(default)]
+    prerelease: bool,
+    #[serde(default)]
+    draft: bool,
+    #[serde(default)]
+    body: Option<String>,
+    #[serde(default)]
+    assets: Vec<GhAsset>,
+}
+
+fn newest(releases: &[GhRelease], prerelease: bool) -> Option<&GhRelease> {
+    releases
+        .iter()
+        .filter(|r| r.prerelease == prerelease)
+        .reduce(|best, r| {
+            if version_is_newer(&best.tag_name, &r.tag_name) {
+                r
+            } else {
+                best
+            }
+        })
+}
+
 pub fn version_is_newer(current: &str, candidate: &str) -> bool {
     use std::cmp::Ordering;
 
@@ -173,6 +202,34 @@ mod tests {
         assert!(version_is_newer("3.4.0-nightly.2", "3.4.0"));
         assert!(!version_is_newer("3.4.0", "3.4.0-nightly.2"));
         assert!(version_is_newer("3.3.0", "3.4.0-nightly.1"));
+    }
+
+    /// The order GitHub actually returned on 2026-10-04. The pick must come
+    /// from the versions, never from the position in the list.
+    #[test]
+    fn newest_ignores_the_order_github_lists_in() {
+        let rel = |tag: &str, prerelease: bool| GhRelease {
+            tag_name: tag.to_string(),
+            html_url: String::new(),
+            published_at: None,
+            prerelease,
+            draft: false,
+            body: None,
+            assets: Vec::new(),
+        };
+        let list = [
+            rel("v1.5.2-nightly.9", true),
+            rel("v1.5.2-nightly.3", true),
+            rel("v1.5.2-nightly.12", true),
+            rel("v1.5.2-nightly.11", true),
+            rel("v1.5.2-nightly.2", true),
+            rel("v1.5.1", false),
+            rel("v1.5.1-nightly.1", true),
+            rel("v1.5.0", false),
+        ];
+        assert_eq!(newest(&list, true).unwrap().tag_name, "v1.5.2-nightly.12");
+        assert_eq!(newest(&list, false).unwrap().tag_name, "v1.5.1");
+        assert!(newest(&[], true).is_none());
     }
 
     #[test]
